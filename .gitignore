@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Cached upstream responses — regenerated on demand, never source of truth.
+data/cache/
+
+# Locally collected history. Each install builds its own; not shared state.
+data/snapshots/
+
+.env*.local
+.DS_Store

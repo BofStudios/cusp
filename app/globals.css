@@ -1,0 +1,216 @@
+@import 'tailwindcss';
+
+/*
+ * Cusp — design tokens.
+ *
+ * The look is an instrument, not a landing page: dense, quiet, monospaced where
+ * the content is numeric, with hairline rules instead of cards-on-cards. The
+ * reasoning is that this is a tool someone opens every morning and scans in
+ * fifteen seconds. Decoration costs scanning speed, so there is almost none —
+ * the only saturated colour on screen belongs to data.
+ *
+ * Dark is the primary theme and light is a real second design, not an inversion:
+ * each mode's series colours are stepped for their own surface and validated
+ * against it (dataviz palette validator, categorical, both modes pass).
+ */
+
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  --color-plane: #0a0a0b;
+  --color-surface: #131316;
+  --color-surface-2: #1a1a1f;
+  --color-ink: #f4f4f5;
+  --color-ink-2: #a1a1aa;
+  --color-ink-3: #71717a;
+  --color-line: #26262b;
+  --color-line-strong: #34343b;
+
+  --color-accent: #f0b429;
+  --color-accent-dim: #7a5a10;
+
+  /* Categorical series — validated for the dark surface (#131316). */
+  --color-s1: #3987e5;
+  --color-s2: #d95926;
+  --color-s3: #199e70;
+  --color-s4: #c98500;
+  --color-s5: #d55181;
+  --color-s6: #9085e9;
+
+  /* Lifecycle stages. Always paired with a text label, never colour alone. */
+  --color-stage-emerging: #3987e5;
+  --color-stage-breakout: #f0b429;
+  --color-stage-peaking: #ec835a;
+  --color-stage-saturated: #8b8b93;
+  --color-stage-cooling: #6a6a72;
+
+  --color-good: #0ca30c;
+  --color-warn: #fab219;
+  --color-bad: #d03b3b;
+}
+
+:root {
+  color-scheme: dark;
+  --plane: #0a0a0b;
+  --surface: #131316;
+  --surface-2: #1a1a1f;
+  --ink: #f4f4f5;
+  --ink-2: #a1a1aa;
+  --ink-3: #71717a;
+  --line: #26262b;
+  --line-strong: #34343b;
+  --accent: #f0b429;
+  --grid: #1e1e23;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --s4: #c98500;
+  --s5: #d55181;
+  --s6: #9085e9;
+  --stage-emerging: #3987e5;
+  --stage-breakout: #f0b429;
+  --stage-peaking: #ec835a;
+  --stage-saturated: #8b8b93;
+  --stage-cooling: #6a6a72;
+  --good: #0ca30c;
+  --warn: #fab219;
+  --bad: #d03b3b;
+}
+
+/*
+ * Light mode: its own steps against a light surface, not a flipped dark palette.
+ * Series values here are the validated light column.
+ */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --plane: #f7f7f5;
+  --surface: #fcfcfb;
+  --surface-2: #f1f1ee;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --ink-3: #898781;
+  --line: #e1e0d9;
+  --line-strong: #c9c8c0;
+  --accent: #a9761a;
+  --grid: #e8e7e0;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --s4: #eda100;
+  --s5: #e87ba4;
+  --s6: #4a3aa7;
+  --stage-emerging: #2a78d6;
+  --stage-breakout: #a9761a;
+  --stage-peaking: #c25a2a;
+  --stage-saturated: #898781;
+  --stage-cooling: #9b9a94;
+  --good: #006300;
+  --warn: #9a6a00;
+  --bad: #b32d2d;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--plane);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis-weight: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Numbers that sit in columns must line up; standalone figures should not. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* --- layout primitives ---------------------------------------------------- */
+
+.shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+.hairline {
+  border-top: 1px solid var(--line);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+/* --- focus & motion ------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- scrollbars: present but recessive ------------------------------------ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 6px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* Wide content scrolls inside its own box; the page body never scrolls sideways. */
+.scroll-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
