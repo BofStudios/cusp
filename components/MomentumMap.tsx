@@ -1,49 +1,8 @@
 'use client';
 
 import { useId, useMemo, useState } from 'react';
-import type { Signal, SignalKind } from '../lib/core/types.ts';
-
-/**
- * The minimum a point needs to be drawn and described.
- *
- * Deliberately not `Signal`. This is a client component, so whatever it receives
- * is serialised into the page for every one of ~76 signals — and a full Signal
- * drags along every source observation across 27 markets plus a 60-point series,
- * none of which the scatter reads. Projecting to these twelve fields cuts the
- * document by roughly a third for identical output.
- */
-export interface MapPoint {
-  id: string;
-  title: string;
-  subtitle?: string;
-  kind: SignalKind;
-  cusp: number;
-  reach: number;
-  velocity: number;
-  velocityBasis: 'measured' | 'geographic' | 'none';
-  gradient: number;
-  presentMarkets: number;
-  confidence: number;
-  historyDays: number;
-}
-
-/** Project a scored signal down to what the map actually needs. */
-export function toMapPoint(s: Signal): MapPoint {
-  return {
-    id: s.id,
-    title: s.title,
-    subtitle: s.subtitle,
-    kind: s.kind,
-    cusp: s.score.cusp,
-    reach: s.score.reach,
-    velocity: s.score.velocity,
-    velocityBasis: s.score.velocityBasis,
-    gradient: s.score.geo.gradient,
-    presentMarkets: s.score.geo.presentMarkets,
-    confidence: s.score.confidence,
-    historyDays: s.series.length,
-  };
-}
+import type { SignalKind } from '../lib/core/types.ts';
+import type { MapPoint } from './mapPoint.ts';
 
 /**
  * The momentum map — spread on x, movement on y.

@@ -41,6 +41,31 @@ function upscaleArtwork(url: string | undefined, px = 300): string | undefined {
   return url?.replace(/\/\d+x\d+bb\.(jpg|png)$/, `/${px}x${px}bb.$1`);
 }
 
+/**
+ * Every storefront tags every track with its own word for "Music", so scanning
+ * 27 of them yields Musik, Muziek, Música, 음악, موسيقى and so on. They carry no
+ * information — every track has one — but they survive into genre lists and
+ * derived hashtags, where `#muziek` next to a real genre looks like a mistake
+ * because it is one.
+ *
+ * Matched case- and accent-insensitively so `Música` and `Musica` both go.
+ */
+const GENERIC_GENRE = new Set([
+  'music', 'musik', 'muzik', 'musique', 'musica', 'muziek', 'musikk', 'muzyka',
+  'muzica', 'zene', 'hudba', 'muusika', 'muzika', 'musiikki', 'tonlist',
+  '音楽', '음악', '音乐', '音樂', 'เพลง', 'موسيقى', 'संगीत', 'संगीत',
+  'am nhac', 'nhac', 'musik/lyd',
+]);
+
+function isGenericGenre(name: string): boolean {
+  const folded = name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .trim();
+  return folded.length === 0 || GENERIC_GENRE.has(folded);
+}
+
 async function fetchOneMarket(code: Market, limit: number): Promise<RawRecord[]> {
   const def = marketDef(code);
   const url = `https://rss.marketingtools.apple.com/api/v2/${def.apple}/music/most-played/${limit}/songs.json`;
@@ -53,9 +78,7 @@ async function fetchOneMarket(code: Market, limit: number): Promise<RawRecord[]>
 
   const results = value.feed?.results ?? [];
   return results.map((r, i) => {
-    const genres = (r.genres ?? [])
-      .map((g) => g.name ?? '')
-      .filter((g) => g && g !== 'Music' && g !== 'Musik' && g !== 'Müzik');
+    const genres = (r.genres ?? []).map((g) => g.name ?? '').filter((g) => !isGenericGenre(g));
     return {
       kind: 'sound' as const,
       title: r.name ?? 'Unknown',

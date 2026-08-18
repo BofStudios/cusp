@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { getPulse } from '../lib/core/pipeline.ts';
 import { DEFAULT_MARKET, isMarket, market as marketDef } from '../lib/core/markets.ts';
-import { MomentumMap, toMapPoint } from '../components/MomentumMap.tsx';
+import { MomentumMap } from '../components/MomentumMap.tsx';
+import { toMapPoint } from '../components/mapPoint.ts';
 import { SignalRow, SignalRowHeader } from '../components/SignalRow.tsx';
 import { DiffusionLegend } from '../components/DiffusionStrip.tsx';
 import { StageBadge } from '../components/primitives.tsx';
